@@ -43,13 +43,14 @@
                 <td>{{$jugador->salario}}</td>
                 <td>{{$jugador->equipo->nombre_equipo}}</td>
                 <td>
-                    <form action="" method="POST" >
-
-                           @csrf
-                          <a href="" class="btn btn-dark">📝Editar</a>
-
-                         <button type="submit" class="btn btn-info">🗑️Eliminar</button>
-                   </form>
+                    
+                    <form action="{{ route('Jugadores.destroy', $jugador->id) }}" method="POST" >
+                         @csrf
+                         <a href="{{ route('Jugadores.edit',$jugador->id)}}" class="btn btn-dark">📝Editar</a>
+                        <button type="submit" class="btn btn-info">🗑️Eliminar</button>
+                        
+                    </form>
+                
 
                 </td> 
 

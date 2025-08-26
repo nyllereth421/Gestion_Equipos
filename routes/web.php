@@ -2,8 +2,8 @@
 
 use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\JugadorController;
-use GuzzleHttp\Promise\Create;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Types\Relations\Role;
 
 Route::get('/', function () {
     return view('welcome');
@@ -20,3 +20,6 @@ Route::post('/Equipos/update/{id}',[EquipoController::class, 'update'])->name('E
 Route::get('/Jugadores/index', [JugadorController::class, 'index']) -> name('Jugadores.index');
 Route::get('/Jugadores/create', [JugadorController::class, 'Create'])-> name('Jugadores.create');
 Route::post('/Jugadores/store', [JugadorController::class, 'store'])->name('Jugadores.store');
+Route::post('/Jugadores/destroy/{id}', [JugadorController::class,  'destroy'])->name('Jugadores.destroy');
+Route::get('/Jugadores/edit/{id}',[JugadorController::class, 'edit'])->name('Jugadores.edit');
+Route::post('/Jugadores/update/{id}',[JugadorController::class, 'update'])->name('Jugadores.update');
